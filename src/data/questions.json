@@ -1,0 +1,450 @@
+{
+  "exam": {
+    "title": "Digital Media Learning Assessment",
+    "time_limit_seconds": 4500,
+    "passing_score_percent": 70,
+    "instruction": "Select ONE best answer."
+  },
+  "questions": [
+    {
+      "number": 1,
+      "text": "A campaign delivered the following results:\nImpressions: 2,400,000\nReach: 600,000\nSpend: Rs. 720,000\n\nWhich combination is correct?",
+      "options": [
+        { "label": "A", "text": "Frequency = 3; CPM = Rs. 240" },
+        { "label": "B", "text": "Frequency = 4; CPM = Rs. 300" },
+        { "label": "C", "text": "Frequency = 4; CPM = Rs. 240" },
+        { "label": "D", "text": "Frequency = 3; CPM = Rs. 300" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 2,
+      "text": "A media plan contains one Meta campaign with three audience groups. The planner wants to compare audience performance independently while maintaining the same campaign objective.\n\nWhich structure is the most appropriate?",
+      "options": [
+        { "label": "A", "text": "One campaign, three ad sets, relevant ads under each" },
+        { "label": "B", "text": "Three campaigns, one ad set and one ad under each" },
+        { "label": "C", "text": "One campaign, one ad set, three campaigns within it" },
+        { "label": "D", "text": "Three ads under one ad set with different audience definitions" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 3,
+      "text": "A Google campaign is intended to capture users who have already demonstrated an explicit need by entering relevant queries into Google. Which approach most directly matches that behaviour?",
+      "options": [
+        { "label": "A", "text": "Display" },
+        { "label": "B", "text": "Search" },
+        { "label": "C", "text": "Video" },
+        { "label": "D", "text": "Demand Gen" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 4,
+      "text": "Which option contains two placements rather than ad formats?",
+      "options": [
+        { "label": "A", "text": "Facebook Feed + Instagram Feed" },
+        { "label": "B", "text": "Facebook Carousel + Single Image" },
+        { "label": "C", "text": "Video + Facebook Carousel" },
+        { "label": "D", "text": "Bumper + Single Image" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 5,
+      "text": "Maliban has a Meta campaign with the following results after five days:\n\nAudience X — Spend: Rs. 180K, Reach: 420K, Primary KPI: Weak\nAudience Y — Spend: Rs. 120K, Reach: 260K, Primary KPI: Strong\n\nThe campaign's primary KPI is not reach.\n\nWhat is the strongest media recommendation?",
+      "options": [
+        { "label": "A", "text": "Move all budget to (X) because it has greater reach" },
+        { "label": "B", "text": "Move some budget toward (Y), subject to scale and delivery considerations" },
+        { "label": "C", "text": "Increase (X) because it has already demonstrated stronger delivery" },
+        { "label": "D", "text": "Equalize spend immediately without considering performance" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 6,
+      "text": "A Google Display campaign is generating sufficient impressions but very limited website traffic.\n\nWhich conclusion is most defensible?",
+      "options": [
+        { "label": "A", "text": "The campaign has failed because impressions have no value" },
+        { "label": "B", "text": "Delivery and response are different considerations, so both targeting and creative should be reviewed" },
+        { "label": "C", "text": "The campaign should automatically be converted to Search" },
+        { "label": "D", "text": "Display campaigns cannot generate website traffic" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 7,
+      "text": "A campaign has:\nReach: 800,000\nImpressions: 2,000,000\nSpend: Rs. 500,000\n\nWhich statement is correct?",
+      "options": [
+        { "label": "A", "text": "Frequency = 2.5 and CPM = Rs. 250" },
+        { "label": "B", "text": "Frequency = 2.0 and CPM = Rs. 250" },
+        { "label": "C", "text": "Frequency = 2.5 and CPM = Rs. 200" },
+        { "label": "D", "text": "Frequency = 3.0 and CPM = Rs. 250" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 8,
+      "text": "A Meta campaign contains three creatives under the same audience setup. One creative has significantly stronger results against the campaign KPI. What should the media executive investigate before making a decision?",
+      "options": [
+        { "label": "A", "text": "Whether the difference is meaningful enough to justify changing delivery or allocation" },
+        { "label": "B", "text": "Whether all three creatives should always receive equal spend" },
+        { "label": "C", "text": "Whether the campaign objective should be removed" },
+        { "label": "D", "text": "Whether the audience should automatically be changed" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 9,
+      "text": "A retailer wants to advertise products to people who are actively searching for specific product-related terms.\n\nWhich combination is most appropriate?",
+      "options": [
+        { "label": "A", "text": "Search campaign + relevant keyword strategy" },
+        { "label": "B", "text": "Display campaign + demographic targeting only" },
+        { "label": "C", "text": "Video campaign + YouTube placement" },
+        { "label": "D", "text": "Demand Gen + Facebook placement" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 10,
+      "text": "Which statement best explains why an advertiser might use multiple Meta ad sets within one campaign?",
+      "options": [
+        { "label": "A", "text": "To organize different audience or targeting strategies while working toward the same campaign objective" },
+        { "label": "B", "text": "To create multiple campaign objectives inside one ad" },
+        { "label": "C", "text": "To separate different Facebook Pages" },
+        { "label": "D", "text": "To avoid using the Meta auction" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 11,
+      "text": "An advertiser has a limited budget and is competing for an audience with several other advertisers.\n\nWhich statement is the most accurate description of the platform auction?",
+      "options": [
+        { "label": "A", "text": "The advertiser with the highest budget is guaranteed delivery" },
+        { "label": "B", "text": "The advertiser with the lowest CPM automatically wins every impression" },
+        { "label": "C", "text": "Platform delivery considers multiple factors rather than simply total budget" },
+        { "label": "D", "text": "Every advertiser receives equal impressions" }
+      ],
+      "correct": "C"
+    },
+    {
+      "number": 12,
+      "text": "Coke has 16:9, 1:1 and 9:16 video assets. The media plan includes several digital environments.\n\nWhich planning principle is strongest?",
+      "options": [
+        { "label": "A", "text": "Use the highest-resolution asset everywhere" },
+        { "label": "B", "text": "Match creative versions to the platforms & placements in which they are most appropriate" },
+        { "label": "C", "text": "Use 16:9 because it is the most universal" },
+        { "label": "D", "text": "Use 9:16 because mobile is the largest digital environment" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 13,
+      "text": "A campaign has a target frequency of 3+. At the current point:\nReach = 1.2M\nImpressions = 2.4M\nThe campaign has already achieved its planned reach.\n\nWhich issue should receive attention?",
+      "options": [
+        { "label": "A", "text": "Reach is too low" },
+        { "label": "B", "text": "Frequency is below the stated target" },
+        { "label": "C", "text": "CPM cannot be calculated" },
+        { "label": "D", "text": "Impressions are necessarily excessive" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 14,
+      "text": "Which option contains a Meta ad format and a Meta placement, in that order?",
+      "options": [
+        { "label": "A", "text": "Carousel + Instagram Feed" },
+        { "label": "B", "text": "Facebook Feed + Carousel" },
+        { "label": "C", "text": "Instagram Reels + Video" },
+        { "label": "D", "text": "Stories + Facebook Feed" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 15,
+      "text": "A client says:\n\"Our CPM is lower than last month, therefore this campaign performed better.\"\n\nWhich response is most appropriate?",
+      "options": [
+        { "label": "A", "text": "Correct; lower CPM always means better performance" },
+        { "label": "B", "text": "CPM should be interpreted alongside the campaign objective and other relevant KPIs" },
+        { "label": "C", "text": "CPM is only useful for Google" },
+        { "label": "D", "text": "CPM is irrelevant in digital advertising" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 16,
+      "text": "A brand wants to reach users with visual advertisements that can appear across websites and apps within Google's advertising network, rather than primarily responding to active search queries. Which option is the closest fit?",
+      "options": [
+        { "label": "A", "text": "Search" },
+        { "label": "B", "text": "Display" },
+        { "label": "C", "text": "Shopping" },
+        { "label": "D", "text": "Search extension" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 17,
+      "text": "A Meta campaign has a very broad potential audience but is delivering slowly. The budget is sufficient.\n\nWhich combination of factors would be most useful to investigate?",
+      "options": [
+        { "label": "A", "text": "Audience definition, delivery conditions and campaign setup" },
+        { "label": "B", "text": "Logo size, Page followers and office location" },
+        { "label": "C", "text": "Number of Facebook posts published organically" },
+        { "label": "D", "text": "Number of employees in the marketing team" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 18,
+      "text": "Kumarika has a campaign where reach is increasing rapidly during the first few days. Later, impressions continue increasing but reach grows much more slowly.\n\nWhat does this most likely suggest?",
+      "options": [
+        { "label": "A", "text": "The campaign is increasingly generating additional exposures among people already reached" },
+        { "label": "B", "text": "The campaign has stopped delivering" },
+        { "label": "C", "text": "The audience has disappeared" },
+        { "label": "D", "text": "CPM must have become zero" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 19,
+      "text": "A YouTube campaign delivers:\nPlanned reach: 2M\nActual reach: 2.1M\nPlanned frequency: 3+\nActual frequency: 1.8\n\nWhich is the most accurate assessment?",
+      "options": [
+        { "label": "A", "text": "Both targets have been achieved" },
+        { "label": "B", "text": "Reach has been achieved, but the frequency target has not" },
+        { "label": "C", "text": "Frequency has been achieved, but reach has not" },
+        { "label": "D", "text": "The campaign cannot be evaluated until it ends" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 20,
+      "text": "Which statement best distinguishes a placement from an ad format?",
+      "options": [
+        { "label": "A", "text": "Placement identifies where the ad can appear; format describes the type/presentation of the ad" },
+        { "label": "B", "text": "Placement determines the campaign objective; format determines the audience" },
+        { "label": "C", "text": "Placement and format are interchangeable terms" },
+        { "label": "D", "text": "Format determines the media budget; placement determines the brand" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 21,
+      "text": "A user searches Google for \"best running shoes Sri Lanka.\"\n\nWhich situation represents the strongest alignment with Search advertising?",
+      "options": [
+        { "label": "A", "text": "Showing a relevant search ad in response to the query" },
+        { "label": "B", "text": "Showing a generic banner on an unrelated website" },
+        { "label": "C", "text": "Showing a TikTok TopView advertisement" },
+        { "label": "D", "text": "Showing a Facebook Story" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 22,
+      "text": "A campaign has generated 4M impressions at a CPM of Rs. 300.\n\nApproximately how much was spent?",
+      "options": [
+        { "label": "A", "text": "Rs. 750,000" },
+        { "label": "B", "text": "Rs. 900,000" },
+        { "label": "C", "text": "Rs. 1,200,000" },
+        { "label": "D", "text": "Rs. 1,500,000" }
+      ],
+      "correct": "C"
+    },
+    {
+      "number": 23,
+      "text": "Which of the following would be most appropriate for a YouTube campaign using a standard video asset specially for Connected TV?",
+      "options": [
+        { "label": "A", "text": "16:9" },
+        { "label": "B", "text": "9:16" },
+        { "label": "C", "text": "4:5 only" },
+        { "label": "D", "text": "1:10" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 24,
+      "text": "A campaign is intended to generate website actions, but the media executive evaluates it only on impressions and CPM. What is the primary problem with this evaluation?",
+      "options": [
+        { "label": "A", "text": "Impressions and CPM are invalid metrics" },
+        { "label": "B", "text": "The evaluation does not sufficiently reflect the intended campaign outcome" },
+        { "label": "C", "text": "CPM should never be measured" },
+        { "label": "D", "text": "Reach cannot be measured alongside website actions" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 25,
+      "text": "Which Google campaign type is most directly associated with promoting products through Google's shopping ecosystem?",
+      "options": [
+        { "label": "A", "text": "Shopping" },
+        { "label": "B", "text": "Display" },
+        { "label": "C", "text": "Video" },
+        { "label": "D", "text": "Search Partners" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 26,
+      "text": "Velvet has two Meta audience groups. The campaign objective prioritizes engagement.\n\nGroup A — Reach: 600K, Frequency: 1.4, Engagement KPI: Weak\nGroup B — Reach: 400K, Frequency: 3.2, Engagement KPI: Strong\n\nWhich conclusion is strongest?",
+      "options": [
+        { "label": "A", "text": "Group A is better because it has greater reach" },
+        { "label": "B", "text": "Group B is stronger against the stated objective, although scale should also be considered" },
+        { "label": "C", "text": "Group A is better because its frequency is lower" },
+        { "label": "D", "text": "Both groups are equally successful because their reach is different" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 27,
+      "text": "A TikTok campaign is being planned with a creative intended to feel native to the platform. Which approach is most appropriate?",
+      "options": [
+        { "label": "A", "text": "Adapt the creative to vertical, mobile-first consumption" },
+        { "label": "B", "text": "Use the same horizontal TV commercial" },
+        { "label": "C", "text": "Use a Google Search-style text advertisement" },
+        { "label": "D", "text": "Use a desktop banner as the primary asset" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 28,
+      "text": "A campaign reaches 500,000 people with 1,750,000 impressions.\n\nWhich is the closest frequency?",
+      "options": [
+        { "label": "A", "text": "2.5" },
+        { "label": "B", "text": "3.0" },
+        { "label": "C", "text": "3.5" },
+        { "label": "D", "text": "4.0" }
+      ],
+      "correct": "C"
+    },
+    {
+      "number": 29,
+      "text": "MILO needs to run a campaign designed to reach potential customers across visually engaging Google surfaces such as YouTube, Discover, and Gmail, using audience signals to drive discovery and consideration. Which campaign type is most suitable?",
+      "options": [
+        { "label": "A", "text": "Demand Gen" },
+        { "label": "B", "text": "Search" },
+        { "label": "C", "text": "Display" },
+        { "label": "D", "text": "YouTube Video" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 30,
+      "text": "Ceylinco is running a campaign across Meta. Two ad sets use different audience strategies, but one receives very little delivery.\n\nBefore deciding that the audience itself is ineffective, what should the media executive do?",
+      "options": [
+        { "label": "A", "text": "Examine delivery, audience size, setup and other campaign conditions" },
+        { "label": "B", "text": "Immediately delete the ad set" },
+        { "label": "C", "text": "Double the budget without reviewing the issue" },
+        { "label": "D", "text": "Assume the creative is the problem" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 31,
+      "text": "Which pair consists of two different Google Ads campaign types?",
+      "options": [
+        { "label": "A", "text": "Search + Display" },
+        { "label": "B", "text": "Feed + Stories" },
+        { "label": "C", "text": "Reels + TopView" },
+        { "label": "D", "text": "Carousel + Video" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 32,
+      "text": "A YouTube campaign has:\nSpend: Rs. 600,000\nImpressions: 2,000,000\nReach: 500,000\n\nWhich combination is correct?",
+      "options": [
+        { "label": "A", "text": "CPM = Rs. 300; Frequency = 4" },
+        { "label": "B", "text": "CPM = Rs. 200; Frequency = 4" },
+        { "label": "C", "text": "CPM = Rs. 300; Frequency = 3" },
+        { "label": "D", "text": "CPM = Rs. 400; Frequency = 4" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 33,
+      "text": "A Meta campaign's primary KPI is reach. The campaign has achieved its planned reach, but frequency is significantly higher than expected and most additional impressions are coming from users already reached.\n\nWhat should the executive investigate?",
+      "options": [
+        { "label": "A", "text": "Whether continued spend is efficiently contributing to the campaign objective" },
+        { "label": "B", "text": "Whether frequency should always be increased further" },
+        { "label": "C", "text": "Whether reach should be ignored" },
+        { "label": "D", "text": "Whether CPM should be the only KPI" }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 34,
+      "text": "Which of the following is not a Meta placement?",
+      "options": [
+        { "label": "A", "text": "Facebook Feed" },
+        { "label": "B", "text": "Instagram Feed" },
+        { "label": "C", "text": "Instagram Reels" },
+        { "label": "D", "text": "TopView" }
+      ],
+      "correct": "D"
+    },
+    {
+      "number": 35,
+      "text": "Nestomalt wants to build awareness among youth by communicating its energy and strength proposition through engaging video content on YouTube. The objective is to reach as many relevant young consumers as possible. Which Google campaign type would be most suitable?",
+      "options": [
+        { "label": "A", "text": "Video Views Campaign" },
+        { "label": "B", "text": "Performance Max" },
+        { "label": "C", "text": "Demand Gen" },
+        { "label": "D", "text": "Video Reach Campaign" }
+      ],
+      "correct": "D"
+    },
+    {
+      "number": 36,
+      "text": "Baby Cheramy wants to run video campaigns on Meta, YouTube and TikTok. The same master video is available, but the platforms have different viewing environments.\n\nWhat should the media executive recommend?",
+      "options": [
+        { "label": "A", "text": "Use the master asset unchanged across all placements" },
+        { "label": "B", "text": "Adapt the asset to suit the relevant platform and placement environments" },
+        { "label": "C", "text": "Use only the longest version everywhere" },
+        { "label": "D", "text": "Use only the lowest-resolution version to reduce file size" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 37,
+      "text": "A campaign has the following results:\n\nReach — Target: 1M, Actual: 1.2M\nFrequency — Target: 3+, Actual: 1.5\nImpressions — Target: -, Actual: 1.8M\n\nWhich interpretation is most accurate?",
+      "options": [
+        { "label": "A", "text": "The campaign has exceeded all targets" },
+        { "label": "B", "text": "The campaign has achieved the reach requirement but not the desired level of repeat exposure" },
+        { "label": "C", "text": "The campaign has failed on reach" },
+        { "label": "D", "text": "The campaign has exceeded its frequency target" }
+      ],
+      "correct": "B"
+    },
+    {
+      "number": 38,
+      "text": "A media executive is deciding between two campaign approaches:\nApproach A: Very narrow audience, higher control, limited scale\nApproach B: Broader relevant audience, greater potential scale, less restrictive targeting\n\nWhich is the best general principle?",
+      "options": [
+        { "label": "A", "text": "Approach A is always better" },
+        { "label": "B", "text": "Approach B is always better" },
+        { "label": "C", "text": "The appropriate level of audience restriction depends on the objective, audience strategy and delivery requirements" },
+        { "label": "D", "text": "Audience size has no relationship with campaign delivery" }
+      ],
+      "correct": "C"
+    },
+    {
+      "number": 39,
+      "text": "Dandex is running a digital campaign and the team proposes using exactly the same KPI across Meta, Google Search, YouTube and TikTok simply to make reporting easier. What is the strongest objection?",
+      "options": [
+        { "label": "A", "text": "Audience intent and targeting signals differ by platform, so the strategy should be adapted based on each platform's role" },
+        { "label": "B", "text": "Performance should use the same benchmark across platforms." },
+        { "label": "C", "text": "The same KPI can be used across all platforms as long as the budget is equal" },
+        { "label": "D", "text": "The same creative format should be used across platforms." }
+      ],
+      "correct": "A"
+    },
+    {
+      "number": 40,
+      "text": "You are reviewing a campaign halfway through its flight.\n60% of budget spent\n45% of planned reach achieved\nFrequency already above target\nOne audience is consuming most of the budget\nA second audience is smaller but performing better against the campaign KPI\n\nWhat is the most appropriate next step?",
+      "options": [
+        { "label": "A", "text": "Continue exactly as planned because the campaign is already live" },
+        { "label": "B", "text": "Increase frequency further among the audience consuming most of the budget" },
+        { "label": "C", "text": "Review delivery and consider reallocating budget toward the stronger-performing audience while addressing the reach gap" },
+        { "label": "D", "text": "Stop the campaign and restart it from scratch" }
+      ],
+      "correct": "C"
+    }
+  ]
+}

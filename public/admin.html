@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Login -->
+  <section id="login" class="page hidden" style="max-width:400px;">
+    <div class="card stack">
+      <div class="center">
+        <h1>Admin Access</h1>
+        <p class="muted">Enter your admin PIN to continue.</p>
+      </div>
+      <div id="login-alert"></div>
+      <div class="field">
+        <label for="pin">PIN</label>
+        <input type="password" id="pin" class="pin-input" inputmode="numeric" autocomplete="off" />
+      </div>
+      <button class="btn btn-block" id="login-btn">Sign In</button>
+    </div>
+  </section>
+
+  <!-- Panel -->
+  <div id="panel" class="hidden">
+    <header class="admin-header">
+      <div class="brand">📋 <span id="panel-title">Admin Panel</span></div>
+      <button class="btn btn-secondary btn-sm" id="logout-btn">Log out</button>
+    </header>
+    <nav class="admin-tabs" id="tabs"></nav>
+    <main class="admin-body" id="view"></main>
+  </div>
+
+  <div id="modal-root"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

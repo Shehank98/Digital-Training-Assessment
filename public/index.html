@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assessment</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- ── Screen: Email entry ─────────────────────────────────── -->
+  <section id="screen-email" class="page" style="max-width:460px;">
+    <div class="card stack">
+      <div class="center">
+        <h1 id="welcome-title">Assessment</h1>
+        <p class="muted">Enter your approved email address to begin.</p>
+      </div>
+      <div id="email-alert"></div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+      </div>
+      <button class="btn btn-block" id="email-continue">Continue</button>
+    </div>
+  </section>
+
+  <!-- ── Screen: Instructions ────────────────────────────────── -->
+  <section id="screen-instructions" class="page hidden" style="max-width:560px;">
+    <div class="card stack">
+      <h1 id="inst-exam-title">Assessment</h1>
+      <p>Welcome, <strong id="inst-name"></strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th>Questions</th><td id="inst-count"></td></tr>
+            <tr><th>Time limit</th><td id="inst-time"></td></tr>
+            <tr><th>Instruction</th><td id="inst-instruction" class="wrap"></td></tr>
+            <tr><th>Passing score</th><td id="inst-pass"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-info">
+        The timer starts as soon as you begin and runs on the server. You may move
+        freely between questions, change answers, and review before submitting.
+        When time runs out, your assessment is submitted automatically.
+      </div>
+      <div id="inst-alert"></div>
+      <div style="display:flex; gap:0.6rem;">
+        <button class="btn btn-secondary" id="inst-back">Back</button>
+        <button class="btn" id="inst-start" style="flex:1;">Start Assessment</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Screen: Exam ────────────────────────────────────────── -->
+  <section id="screen-exam" class="hidden">
+    <div class="exam-shell">
+      <aside class="exam-nav">
+        <div class="timer-box" id="timer-box">
+          <div class="label">Time Remaining</div>
+          <div class="time" id="timer">--:--</div>
+        </div>
+        <div class="nav-title">Question Navigation</div>
+        <div class="q-grid" id="q-grid"></div>
+        <div class="nav-progress" id="nav-progress"></div>
+        <div class="nav-legend">
+          <div><span class="swatch green"></span> Answered</div>
+          <div><span class="swatch yellow"></span> Not answered</div>
+        </div>
+        <button class="btn btn-success btn-block" id="submit-btn" style="margin-top:1.25rem;">Submit Exam</button>
+      </aside>
+      <main class="exam-main">
+        <div class="question-card" id="question-card"></div>
+        <div class="exam-actions">
+          <button class="btn btn-secondary" id="prev-btn">← Previous</button>
+          <div class="spacer"></div>
+          <button class="btn btn-secondary" id="clear-btn">Clear answer</button>
+          <button class="btn" id="next-btn">Next →</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ── Screen: Result ──────────────────────────────────────── -->
+  <section id="screen-result" class="page hidden" style="max-width:560px;">
+    <div class="card">
+      <div class="result-hero">
+        <h1>Assessment Completed</h1>
+        <div class="result-score" id="res-score">—</div>
+        <div class="result-pct" id="res-pct"></div>
+        <div id="res-pass" style="margin-top:0.75rem;"></div>
+      </div>
+      <div class="result-stats">
+        <div class="stat"><div class="num" style="color:var(--success)" id="res-correct">0</div><div class="lbl">Correct</div></div>
+        <div class="stat"><div class="num" style="color:var(--danger)" id="res-incorrect">0</div><div class="lbl">Incorrect</div></div>
+        <div class="stat"><div class="num" style="color:var(--warning)" id="res-unanswered">0</div><div class="lbl">Unanswered</div></div>
+      </div>
+      <p class="muted center" id="res-meta" style="margin-top:1.5rem;"></p>
+    </div>
+  </section>
+
+  <!-- Modal root -->
+  <div id="modal-root"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/exam.js"></script>
+</body>
+</html>
