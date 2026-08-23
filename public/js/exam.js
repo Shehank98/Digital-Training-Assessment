@@ -345,7 +345,87 @@ async function showResult() {
     : '<span class="badge badge-red">Did not pass</span>';
   const auto = r.submissionType === 'auto_timeout' ? ' (auto-submitted when time expired)' : '';
   el('res-meta').textContent = `Submitted ${fmtDateTime(r.submittedAt)}${auto}.`;
+  // Reset the review section for a fresh result view.
+  state.reviewLoaded = false;
+  el('review-section').classList.add('hidden');
+  el('review-toggle').textContent = 'Review My Answers';
   show('screen-result');
+}
+
+// ── Answer review ────────────────────────────────────────────
+el('review-toggle').addEventListener('click', async () => {
+  const section = el('review-section');
+  const btn = el('review-toggle');
+  if (!state.reviewLoaded) {
+    btn.disabled = true;
+    try {
+      const data = await apiGet('/api/exam/review');
+      renderReview(data.questions);
+      state.reviewLoaded = true;
+    } catch (err) {
+      el('review-list').innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`;
+    } finally {
+      btn.disabled = false;
+    }
+    section.classList.remove('hidden');
+    btn.textContent = 'Hide Review';
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  // Toggle visibility once loaded.
+  const nowHidden = section.classList.toggle('hidden');
+  btn.textContent = nowHidden ? 'Review My Answers' : 'Hide Review';
+  if (!nowHidden) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+function renderReview(questions) {
+  el('review-list').innerHTML = questions.map((q) => {
+    const cardClass = !q.isAnswered ? 'unanswered' : (q.isCorrect ? 'correct' : 'incorrect');
+    const badge = !q.isAnswered
+      ? '<span class="badge badge-gray">Not answered</span>'
+      : (q.isCorrect ? '<span class="badge badge-green">Correct</span>'
+                     : '<span class="badge badge-red">Incorrect</span>');
+
+    let body;
+    if (q.options && q.options.length) {
+      body = q.options.map((o) => {
+        const isCorrect = o.label === q.correctLabel;
+        const isSelected = o.label === q.selectedLabel;
+        let cls = '';
+        let tag = '';
+        if (isCorrect) {
+          cls = 'is-correct';
+          tag = isSelected
+            ? '<span class="ro-tag">Your answer ✓</span>'
+            : '<span class="ro-tag">Correct answer</span>';
+        } else if (isSelected) {
+          cls = 'is-wrong';
+          tag = '<span class="ro-tag">Your answer</span>';
+        }
+        return `<div class="review-opt ${cls}">
+          <span class="ro-label">${esc(o.label)}.</span>
+          <span>${esc(o.text)}</span>${tag}</div>`;
+      }).join('');
+    } else {
+      // Fallback when the source options are no longer available.
+      body = `
+        <div class="review-opt ${q.isCorrect ? 'is-correct' : ''}">
+          <span>Correct answer: <strong>${esc(q.correctLabel || '-')}</strong>${q.correctText ? '. ' + esc(q.correctText) : ''}</span>
+        </div>` +
+        (q.isAnswered && !q.isCorrect
+          ? `<div class="review-opt is-wrong"><span>Your answer: <strong>${esc(q.selectedLabel)}</strong>${q.selectedText ? '. ' + esc(q.selectedText) : ''}</span></div>`
+          : '');
+    }
+
+    const note = !q.isAnswered ? '<div class="review-note">You did not answer this question.</div>' : '';
+
+    return `<div class="review-card ${cardClass}">
+      <div class="rc-head"><span class="rc-num">Question ${q.number}</span>${badge}</div>
+      <div class="rc-q">${esc(q.text)}</div>
+      ${body}
+      ${note}
+    </div>`;
+  }).join('');
 }
 
 // ── Modal helpers ────────────────────────────────────────────

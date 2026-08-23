@@ -52,11 +52,17 @@ a { color: var(--primary); }
   padding: 2rem 1.25rem;
 }
 /* Standalone single-card screens are vertically centred for a polished feel. */
-#screen-email, #screen-instructions, #screen-result, #login {
+#screen-email, #screen-instructions, #login {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+/* Result screen is top-aligned so the answer review can scroll naturally. */
+.result-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
 }
 .card {
   background: var(--surface);
@@ -258,6 +264,43 @@ td.wrap, th.wrap { white-space: normal; }
 .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; text-align: center; }
 .stat .num { font-size: 1.6rem; font-weight: 700; }
 .stat .lbl { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+
+/* ── Answer review ──────────────────────────────────────────── */
+.review-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;
+}
+.review-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; color: var(--text-muted); }
+.review-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.dot-green { background: var(--success); }
+.dot-red { background: var(--danger); }
+.dot-gray { background: #94a3b8; }
+
+.review-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; box-shadow: var(--shadow); padding: 1.4rem 1.5rem; margin-bottom: 1rem;
+  border-left: 5px solid var(--border);
+}
+.review-card.correct { border-left-color: var(--success); }
+.review-card.incorrect { border-left-color: var(--danger); }
+.review-card.unanswered { border-left-color: #94a3b8; }
+.review-card .rc-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+.review-card .rc-num { font-size: 0.78rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
+.review-card .rc-q { font-size: 1.02rem; font-weight: 600; white-space: pre-wrap; margin-bottom: 1rem; }
+
+.review-opt {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  padding: 0.65rem 0.85rem; border: 1.5px solid var(--border);
+  border-radius: 9px; margin-bottom: 0.5rem; font-size: 0.95rem; background: var(--surface);
+}
+.review-opt .ro-label { font-weight: 700; flex-shrink: 0; }
+.review-opt .ro-tag { margin-left: auto; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.1rem 0.5rem; border-radius: 999px; align-self: center; flex-shrink: 0; }
+.review-opt.is-correct { border-color: var(--success); background: var(--success-soft); color: #14532d; }
+.review-opt.is-correct .ro-tag { background: var(--success); color: #fff; }
+.review-opt.is-wrong { border-color: var(--danger); background: var(--danger-soft); color: #7f1d1d; }
+.review-opt.is-wrong .ro-tag { background: var(--danger); color: #fff; }
+.review-note { font-size: 0.85rem; color: var(--warning); font-weight: 600; margin-top: 0.4rem; }
 
 /* ── Admin ──────────────────────────────────────────────────── */
 .admin-header {

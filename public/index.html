@@ -81,20 +81,37 @@
   </section>
 
   <!-- ── Screen: Result ──────────────────────────────────────── -->
-  <section id="screen-result" class="page hidden" style="max-width:560px;">
-    <div class="card">
-      <div class="result-hero">
-        <h1>Assessment Completed</h1>
-        <div class="result-score" id="res-score">0</div>
-        <div class="result-pct" id="res-pct"></div>
-        <div id="res-pass" style="margin-top:0.75rem;"></div>
+  <section id="screen-result" class="hidden">
+    <div class="result-wrap">
+      <div class="card">
+        <div class="result-hero">
+          <h1>Assessment Completed</h1>
+          <div class="result-score" id="res-score">0</div>
+          <div class="result-pct" id="res-pct"></div>
+          <div id="res-pass" style="margin-top:0.75rem;"></div>
+        </div>
+        <div class="result-stats">
+          <div class="stat"><div class="num" style="color:var(--success)" id="res-correct">0</div><div class="lbl">Correct</div></div>
+          <div class="stat"><div class="num" style="color:var(--danger)" id="res-incorrect">0</div><div class="lbl">Incorrect</div></div>
+          <div class="stat"><div class="num" style="color:var(--warning)" id="res-unanswered">0</div><div class="lbl">Unanswered</div></div>
+        </div>
+        <p class="muted center" id="res-meta" style="margin-top:1.5rem;"></p>
+        <div class="center" style="margin-top:1.25rem;">
+          <button class="btn" id="review-toggle">Review My Answers</button>
+        </div>
       </div>
-      <div class="result-stats">
-        <div class="stat"><div class="num" style="color:var(--success)" id="res-correct">0</div><div class="lbl">Correct</div></div>
-        <div class="stat"><div class="num" style="color:var(--danger)" id="res-incorrect">0</div><div class="lbl">Incorrect</div></div>
-        <div class="stat"><div class="num" style="color:var(--warning)" id="res-unanswered">0</div><div class="lbl">Unanswered</div></div>
+
+      <div id="review-section" class="hidden" style="margin-top:1.5rem;">
+        <div class="review-head">
+          <h2 style="margin:0;">Answer Review</h2>
+          <div class="review-legend">
+            <span><span class="dot dot-green"></span> Correct</span>
+            <span><span class="dot dot-red"></span> Your incorrect answer</span>
+            <span><span class="dot dot-gray"></span> Not answered</span>
+          </div>
+        </div>
+        <div id="review-list"></div>
       </div>
-      <p class="muted center" id="res-meta" style="margin-top:1.5rem;"></p>
     </div>
   </section>
 

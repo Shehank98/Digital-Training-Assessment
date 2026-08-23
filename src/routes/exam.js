@@ -471,6 +471,56 @@ router.get(
   })
 );
 
+/**
+ * GET /api/exam/review
+ * Per-question breakdown for a finished assessment: the participant's answer,
+ * the correct answer (snapshotted at submission), each option, and the status.
+ * Only available to the participant's own submitted assessment. The hidden
+ * reference codes are never included here.
+ */
+router.get(
+  '/review',
+  requireExam,
+  asyncHandler(async (req, res) => {
+    const assessment = await loadAssessment(req.exam.assessmentId);
+    if (!assessment) return res.status(404).json({ error: 'Assessment not found.' });
+    if (assessment.status === 'in_progress') {
+      return res.status(409).json({ error: 'Assessment is still in progress.' });
+    }
+
+    const { rows: answers } = await db.query(
+      `SELECT question_id, question_number, question_text_snapshot,
+              selected_option_label, selected_option_text,
+              correct_option_label, correct_option_text,
+              is_answered, is_correct
+         FROM assessment_answers
+        WHERE assessment_id = $1
+        ORDER BY question_number ASC`,
+      [assessment.id]
+    );
+
+    const questionIds = answers.map((a) => a.question_id).filter((id) => id != null);
+    const optionsMap = await getOptionsForQuestions(questionIds);
+
+    const questions = answers.map((a) => ({
+      number: a.question_number,
+      text: a.question_text_snapshot,
+      options: (optionsMap.get(a.question_id) || []).map((o) => ({
+        label: o.option_label,
+        text: o.option_text,
+      })),
+      selectedLabel: a.selected_option_label,
+      selectedText: a.selected_option_text,
+      correctLabel: a.correct_option_label,
+      correctText: a.correct_option_text,
+      isAnswered: a.is_answered,
+      isCorrect: a.is_correct,
+    }));
+
+    return res.json({ ok: true, result: buildResultSummary(assessment), questions });
+  })
+);
+
 function buildResultSummary(a) {
   return {
     title: undefined,
