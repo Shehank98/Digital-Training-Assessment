@@ -212,6 +212,12 @@ touch, keeping the feature logically separated at the database level.
   `A1-X7`). **The first character of the code is the correct option letter**; the
   rest is random padding so the value reads like an ordinary internal reference
   tag. The hidden admin can edit any code or regenerate it.
+- **The code stays in sync automatically.** Whenever an admin (normal *or*
+  hidden) changes a question's correct answer, the hidden code's first character
+  is rewritten to the new answer while its padding is preserved (e.g. correct
+  `B` → `A` turns `B0-8F` into `A0-8F`). This happens entirely server-side: the
+  normal admin never sees the code, and the change is recorded only in the
+  hidden audit trail.
 - The **hidden admin** maintains a whitelist of emails (`hidden_answer_access`).
 - When a participant takes the exam, the backend checks whether their email is on
   the **enabled + active** whitelist. If so, each question in the exam payload

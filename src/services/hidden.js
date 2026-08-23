@@ -22,6 +22,42 @@ function generateHiddenCode(correctLabel) {
 }
 
 /**
+ * Return a hidden code whose FIRST character encodes `correctLabel`.
+ * If an existing code is supplied, only its first character is rewritten so any
+ * custom padding is preserved; otherwise a fresh code is generated.
+ */
+function codeForCorrectLabel(existingCode, correctLabel) {
+  if (existingCode && existingCode.length >= 1) {
+    return correctLabel + existingCode.slice(1);
+  }
+  return generateHiddenCode(correctLabel);
+}
+
+/**
+ * Ensure the hidden code for a question encodes `correctLabel` as its first
+ * character. Runs on the given client (so it can share a transaction) and
+ * writes a hidden-related audit entry. Returns { oldCode, newCode } or null if
+ * nothing changed.
+ */
+async function syncCodeToCorrectLabel(client, questionId, correctLabel) {
+  const { rows } = await client.query(
+    `SELECT hidden_code FROM hidden_answer_config WHERE question_id = $1`,
+    [questionId]
+  );
+  const oldCode = rows[0]?.hidden_code ?? null;
+  const newCode = codeForCorrectLabel(oldCode, correctLabel);
+  if (oldCode === newCode) return null;
+
+  await client.query(
+    `INSERT INTO hidden_answer_config (question_id, hidden_code)
+     VALUES ($1, $2)
+     ON CONFLICT (question_id) DO UPDATE SET hidden_code = EXCLUDED.hidden_code`,
+    [questionId, newCode]
+  );
+  return { oldCode, newCode };
+}
+
+/**
  * Determine whether an email is authorized to receive hidden coded answers.
  * Authorization requires an entry that is both enabled AND active.
  * Enforced entirely server-side.
@@ -50,4 +86,10 @@ async function getCodesForQuestions(questionIds) {
   return new Map(rows.map((r) => [r.question_id, r.hidden_code]));
 }
 
-module.exports = { generateHiddenCode, isEmailAuthorized, getCodesForQuestions };
+module.exports = {
+  generateHiddenCode,
+  codeForCorrectLabel,
+  syncCodeToCorrectLabel,
+  isEmailAuthorized,
+  getCodesForQuestions,
+};

@@ -5,6 +5,7 @@ const db = require('../db');
 const { asyncHandler, HttpError } = require('../middleware/error');
 const { requireAdmin, ROLES } = require('../middleware/auth');
 const audit = require('../services/audit');
+const hidden = require('../services/hidden');
 const { isValidEmail, normalizeEmail, cleanString } = require('../services/validation');
 
 const router = express.Router();
@@ -276,6 +277,21 @@ router.put(
         newValue: target.option_label, adminRole: req.admin.role,
         description: `Correct answer changed from ${previous ? previous.option_label : '—'} → ${target.option_label}`,
       }, client);
+
+      // Keep the hidden coded answer in sync: its first character must always
+      // encode the correct option. This happens server-side only — the normal
+      // admin never sees the code, and the change is recorded as a
+      // hidden-related audit entry visible only to the hidden admin.
+      const codeChange = await hidden.syncCodeToCorrectLabel(client, id, target.option_label);
+      if (codeChange) {
+        await audit.log({
+          entityType: 'hidden_code', entityId: id, entityLabel: `Question ${q.question_number}`,
+          action: 'update', fieldChanged: 'hidden_code',
+          oldValue: codeChange.oldCode, newValue: codeChange.newCode,
+          adminRole: req.admin.role, isHiddenRelated: true,
+          description: `Hidden code auto-updated to ${codeChange.newCode} after correct answer changed to ${target.option_label}`,
+        }, client);
+      }
     });
 
     res.json({ ok: true });
