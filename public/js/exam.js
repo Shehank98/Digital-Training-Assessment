@@ -192,7 +192,12 @@ function renderQuestion() {
   });
 
   el('prev-btn').disabled = state.current === 0;
-  el('next-btn').disabled = state.current === state.questions.length - 1;
+  // On the last question the Next button becomes a Submit button.
+  const isLast = state.current === state.questions.length - 1;
+  const nextBtn = el('next-btn');
+  nextBtn.disabled = false;
+  nextBtn.textContent = isLast ? 'Submit Exam' : 'Next →';
+  nextBtn.classList.toggle('btn-success', isLast);
   refreshNav();
 }
 
@@ -230,7 +235,11 @@ function goTo(idx) {
   renderQuestion();
 }
 el('prev-btn').addEventListener('click', () => goTo(state.current - 1));
-el('next-btn').addEventListener('click', () => goTo(state.current + 1));
+el('next-btn').addEventListener('click', () => {
+  // Acts as "Submit Exam" on the last question, otherwise advances.
+  if (state.current === state.questions.length - 1) openReviewModal();
+  else goTo(state.current + 1);
+});
 
 // ── Submit flow ──────────────────────────────────────────────
 el('submit-btn').addEventListener('click', openReviewModal);
