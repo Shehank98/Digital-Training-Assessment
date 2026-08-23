@@ -204,13 +204,26 @@ async function renderResults() {
       <td>${r.status === 'submitted' ? Number(r.percentage) + '%' : '-'}</td>
       <td>${statusBadge(r.status)}</td><td>${fmtDateTime(r.start_time)}</td>
       <td>${fmtDateTime(r.submitted_at)}</td><td>${fmtDuration(r.timeTakenSeconds)}</td>
-      <td><button class="btn btn-secondary btn-sm" data-detail="${r.id}">View</button></td></tr>`).join('');
+      <td><button class="btn btn-secondary btn-sm" data-detail="${r.id}">View</button>
+        <button class="btn btn-danger btn-sm" data-delresult="${r.id}" data-name="${esc(r.participant_name)}">Delete</button></td></tr>`).join('');
   el('view').innerHTML = `
-    <div class="section-head"><h2>Results Dashboard</h2><div class="muted">${results.length} records</div></div>
+    <div class="section-head"><h2>Results Dashboard</h2>
+      <div class="toolbar"><span class="muted">${results.length} records</span>
+        <button class="btn btn-danger btn-sm" id="reset-results" ${results.length ? '' : 'disabled'}>Reset All Results</button></div></div>
     <div class="table-wrap"><table>
       <thead><tr><th>Name</th><th>Email</th><th>Score</th><th>%</th><th>Status</th><th>Started</th><th>Submitted</th><th>Time taken</th><th></th></tr></thead>
       <tbody>${rows || '<tr><td colspan="9" class="muted">No results.</td></tr>'}</tbody></table></div>`;
   document.querySelectorAll('[data-detail]').forEach((b) => b.addEventListener('click', () => showResultDetail(b.dataset.detail)));
+  document.querySelectorAll('[data-delresult]').forEach((b) => b.addEventListener('click', async () => {
+    if (!confirm(`Delete the result for "${b.dataset.name}"? This lets them retake the assessment.`)) return;
+    try { await apiDelete(`/api/admin/results/${b.dataset.delresult}`); await renderResults(); } catch (err) { alert(err.message); }
+  }));
+  const resetBtn = el('reset-results');
+  if (resetBtn) resetBtn.addEventListener('click', async () => {
+    if (!confirm('Delete ALL assessment results? This cannot be undone. Every guest will be able to retake the assessment.')) return;
+    if (!confirm('Are you absolutely sure? This permanently removes every result.')) return;
+    try { const r = await apiPost('/api/admin/results/reset', {}); alert(`${r.deleted} result(s) deleted.`); await renderResults(); } catch (err) { alert(err.message); }
+  });
 }
 async function showResultDetail(id) {
   const { assessment: a, answers } = await apiGet(`/api/admin/results/${id}`);

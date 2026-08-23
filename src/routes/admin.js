@@ -422,6 +422,41 @@ router.get(
   })
 );
 
+// Delete a single assessment result (answers cascade). Lets that guest retake.
+router.delete(
+  '/results/:id',
+  asyncHandler(async (req, res) => {
+    const id = parseInt(req.params.id, 10);
+    const { rows } = await db.query(
+      `SELECT id, participant_name, participant_email FROM assessments WHERE id = $1`,
+      [id]
+    );
+    if (rows.length === 0) throw new HttpError(404, 'Result not found.');
+    await db.query(`DELETE FROM assessments WHERE id = $1`, [id]);
+    await audit.log({
+      entityType: 'assessment', entityId: id, entityLabel: rows[0].participant_name,
+      action: 'delete', adminRole: req.admin.role,
+      description: `Deleted assessment result for ${rows[0].participant_name} (${rows[0].participant_email})`,
+    });
+    res.json({ ok: true });
+  })
+);
+
+// Reset ALL assessment results (answers cascade). Everyone can retake.
+router.post(
+  '/results/reset',
+  asyncHandler(async (req, res) => {
+    const { rows } = await db.query(`SELECT COUNT(*)::int AS c FROM assessments`);
+    const count = rows[0].c;
+    await db.query(`DELETE FROM assessments`);
+    await audit.log({
+      entityType: 'assessment', action: 'delete', adminRole: req.admin.role,
+      description: `Reset all assessment results (${count} deleted)`,
+    });
+    res.json({ ok: true, deleted: count });
+  })
+);
+
 // ── Audit history (NORMAL: hidden-related entries are excluded) ──────────────
 router.get(
   '/audit',
