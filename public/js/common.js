@@ -36,13 +36,13 @@ function esc(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function fmtDateTime(v) {
-  if (!v) return '—';
+  if (!v) return '-';
   const d = new Date(v);
-  if (Number.isNaN(d.getTime())) return '—';
+  if (Number.isNaN(d.getTime())) return '-';
   return d.toLocaleString();
 }
 function fmtDuration(seconds) {
-  if (seconds == null) return '—';
+  if (seconds == null) return '-';
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
   return `${m}m ${String(s).padStart(2, '0')}s`;

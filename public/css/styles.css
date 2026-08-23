@@ -25,10 +25,12 @@
 body {
   margin: 0;
   font-family: var(--font);
-  background: var(--bg);
+  background: linear-gradient(180deg, #eef2f9 0%, var(--bg) 320px);
+  background-attachment: fixed;
   color: var(--text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3 { margin: 0 0 0.5rem; font-weight: 700; letter-spacing: -0.01em; }
@@ -49,12 +51,19 @@ a { color: var(--primary); }
   margin: 0 auto;
   padding: 2rem 1.25rem;
 }
+/* Standalone single-card screens are vertically centred for a polished feel. */
+#screen-email, #screen-instructions, #screen-result, #login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.75rem;
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  padding: 2rem;
 }
 .stack > * + * { margin-top: 1rem; }
 
@@ -76,6 +85,7 @@ a { color: var(--primary); }
   text-decoration: none;
 }
 .btn:hover { background: var(--primary-dark); }
+.btn:not(:disabled):active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
 .btn-secondary:hover { background: var(--surface-2); }
@@ -122,11 +132,28 @@ textarea { resize: vertical; min-height: 90px; }
 .badge-blue { background: var(--primary-soft); color: #1e40af; }
 
 /* Tables */
-.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+.table-wrap {
+  overflow: auto;
+  max-height: 70vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
 table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 th, td { padding: 0.7rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-th { background: var(--surface-2); font-weight: 600; color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+th {
+  background: var(--surface-2);
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
 tbody tr:hover { background: var(--surface-2); }
+tbody tr:last-child td { border-bottom: none; }
 td.wrap, th.wrap { white-space: normal; }
 
 /* ── Exam interface ─────────────────────────────────────────── */
@@ -235,11 +262,16 @@ td.wrap, th.wrap { white-space: normal; }
 /* ── Admin ──────────────────────────────────────────────────── */
 .admin-header {
   background: var(--surface); border-bottom: 1px solid var(--border);
-  padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  position: sticky; top: 0; z-index: 10;
+  padding: 0.9rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  position: sticky; top: 0; z-index: 20;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 .admin-header .brand { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem; }
-.admin-tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; padding: 0.75rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+.admin-tabs {
+  display: flex; gap: 0.35rem; flex-wrap: wrap; padding: 0.6rem 1.5rem;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  position: sticky; top: 57px; z-index: 15;
+}
 .admin-tab {
   padding: 0.5rem 0.9rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
   color: var(--text-muted); background: transparent; border: none;

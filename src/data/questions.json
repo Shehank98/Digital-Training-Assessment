@@ -52,7 +52,7 @@
     },
     {
       "number": 5,
-      "text": "Maliban has a Meta campaign with the following results after five days:\n\nAudience X — Spend: Rs. 180K, Reach: 420K, Primary KPI: Weak\nAudience Y — Spend: Rs. 120K, Reach: 260K, Primary KPI: Strong\n\nThe campaign's primary KPI is not reach.\n\nWhat is the strongest media recommendation?",
+      "text": "Maliban has a Meta campaign with the following results after five days:\n\nAudience X - Spend: Rs. 180K, Reach: 420K, Primary KPI: Weak\nAudience Y - Spend: Rs. 120K, Reach: 260K, Primary KPI: Strong\n\nThe campaign's primary KPI is not reach.\n\nWhat is the strongest media recommendation?",
       "options": [
         { "label": "A", "text": "Move all budget to (X) because it has greater reach" },
         { "label": "B", "text": "Move some budget toward (Y), subject to scale and delivery considerations" },
@@ -283,7 +283,7 @@
     },
     {
       "number": 26,
-      "text": "Velvet has two Meta audience groups. The campaign objective prioritizes engagement.\n\nGroup A — Reach: 600K, Frequency: 1.4, Engagement KPI: Weak\nGroup B — Reach: 400K, Frequency: 3.2, Engagement KPI: Strong\n\nWhich conclusion is strongest?",
+      "text": "Velvet has two Meta audience groups. The campaign objective prioritizes engagement.\n\nGroup A - Reach: 600K, Frequency: 1.4, Engagement KPI: Weak\nGroup B - Reach: 400K, Frequency: 3.2, Engagement KPI: Strong\n\nWhich conclusion is strongest?",
       "options": [
         { "label": "A", "text": "Group A is better because it has greater reach" },
         { "label": "B", "text": "Group B is stronger against the stated objective, although scale should also be considered" },
@@ -404,7 +404,7 @@
     },
     {
       "number": 37,
-      "text": "A campaign has the following results:\n\nReach — Target: 1M, Actual: 1.2M\nFrequency — Target: 3+, Actual: 1.5\nImpressions — Target: -, Actual: 1.8M\n\nWhich interpretation is most accurate?",
+      "text": "A campaign has the following results:\n\nReach - Target: 1M, Actual: 1.2M\nFrequency - Target: 3+, Actual: 1.5\nImpressions - Target: -, Actual: 1.8M\n\nWhich interpretation is most accurate?",
       "options": [
         { "label": "A", "text": "The campaign has exceeded all targets" },
         { "label": "B", "text": "The campaign has achieved the reach requirement but not the desired level of repeat exposure" },

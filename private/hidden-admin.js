@@ -72,7 +72,7 @@ async function renderDashboard() {
   const d = await apiGet('/api/admin/dashboard');
   const rows = d.recentResults.map((r) => `
     <tr><td>${esc(r.participant_name)}</td><td>${esc(r.participant_email)}</td>
-      <td>${r.status === 'submitted' ? `${r.score}/${r.total_questions} (${Number(r.percentage)}%)` : '—'}</td>
+      <td>${r.status === 'submitted' ? `${r.score}/${r.total_questions} (${Number(r.percentage)}%)` : '-'}</td>
       <td>${statusBadge(r.status)}</td><td>${fmtDateTime(r.submitted_at || r.created_at)}</td></tr>`).join('');
   el('view').innerHTML = `
     <div class="stats-grid">
@@ -161,7 +161,7 @@ async function loadGuests() {
   const search = el('guest-search') ? el('guest-search').value.trim() : '';
   const guests = await apiGet('/api/admin/guests' + (search ? `?search=${encodeURIComponent(search)}` : ''));
   const rows = guests.map((g) => `
-    <tr><td>${esc(g.name)}</td><td>${esc(g.email)}</td><td>${esc(g.identifier || '—')}</td>
+    <tr><td>${esc(g.name)}</td><td>${esc(g.email)}</td><td>${esc(g.identifier || '-')}</td>
       <td>${g.is_active ? '<span class="badge badge-green">Active</span>' : '<span class="badge badge-gray">Inactive</span>'}</td>
       <td>${g.can_take_assessment ? '<span class="badge badge-blue">Allowed</span>' : '<span class="badge badge-red">Blocked</span>'}</td>
       <td><button class="btn btn-secondary btn-sm" data-editg='${esc(JSON.stringify(g))}'>Edit</button>
@@ -200,8 +200,8 @@ async function renderResults() {
   const results = await apiGet('/api/admin/results');
   const rows = results.map((r) => `
     <tr><td>${esc(r.participant_name)}</td><td>${esc(r.participant_email)}</td>
-      <td>${r.status === 'submitted' ? `${r.score}/${r.total_questions}` : '—'}</td>
-      <td>${r.status === 'submitted' ? Number(r.percentage) + '%' : '—'}</td>
+      <td>${r.status === 'submitted' ? `${r.score}/${r.total_questions}` : '-'}</td>
+      <td>${r.status === 'submitted' ? Number(r.percentage) + '%' : '-'}</td>
       <td>${statusBadge(r.status)}</td><td>${fmtDateTime(r.start_time)}</td>
       <td>${fmtDateTime(r.submitted_at)}</td><td>${fmtDuration(r.timeTakenSeconds)}</td>
       <td><button class="btn btn-secondary btn-sm" data-detail="${r.id}">View</button></td></tr>`).join('');
@@ -221,12 +221,11 @@ async function showResultDetail(id) {
     else status = '<span class="badge badge-red">Incorrect</span>';
     return `<div class="detail-answer"><strong>Question ${ans.question_number}</strong> ${status}
       <div class="muted" style="font-size:0.85rem; margin-top:0.2rem;">
-        Participant answer: ${ans.selected_option_label ? esc(ans.selected_option_label) : '—'}
-        &nbsp;|&nbsp; Correct answer: ${ans.correct_option_label ? esc(ans.correct_option_label) : '—'}</div></div>`;
+        Participant answer: ${ans.selected_option_label ? esc(ans.selected_option_label) : '-'}
+        &nbsp;|&nbsp; Correct answer: ${ans.correct_option_label ? esc(ans.correct_option_label) : '-'}</div></div>`;
   }).join('');
   showModal(`<h2>${esc(a.participant_name)}</h2><p class="muted">${esc(a.participant_email)}</p>
-    <p>Score: <strong>${a.score}/${a.total_questions}</strong> (${Number(a.percentage)}%) —
-      ${a.passed ? '<span class="badge badge-green">Passed</span>' : '<span class="badge badge-red">Did not pass</span>'}</p>
+    <p>Score: <strong>${a.score}/${a.total_questions}</strong> (${Number(a.percentage)}%)&nbsp;&nbsp;${a.passed ? '<span class="badge badge-green">Passed</span>' : '<span class="badge badge-red">Did not pass</span>'}</p>
     <div style="max-height:50vh; overflow-y:auto; margin-top:0.5rem;">${rows}</div>
     <div class="modal-actions"><button class="btn" id="m-cancel">Close</button></div>`);
   el('m-cancel').addEventListener('click', closeModal);
@@ -294,7 +293,7 @@ async function renderCodes() {
   const html = rows.map((c) => `
     <tr><td>${c.question_number}</td>
       <td class="wrap" style="max-width:360px;">${esc((c.question_text || '').split('\n')[0])}</td>
-      <td><span class="badge badge-green">${esc(c.correct_label || '—')}</span></td>
+      <td><span class="badge badge-green">${esc(c.correct_label || '-')}</span></td>
       <td><input type="text" class="mono" value="${esc(c.hidden_code || '')}" data-code="${c.question_id}" style="width:130px;" /></td>
       <td>
         <button class="btn btn-secondary btn-sm" data-savecode="${c.question_id}">Save</button>
@@ -348,7 +347,7 @@ async function renderAudit() {
       <td>${esc(l.entity_label || l.entity_type)}</td>
       <td>${esc(l.action)}</td>
       <td class="wrap">${esc(l.description || '')}</td>
-      <td>${l.old_value != null ? `${esc(l.old_value)} → ${esc(l.new_value)}` : '—'}</td>
+      <td>${l.old_value != null ? `${esc(l.old_value)} → ${esc(l.new_value)}` : '-'}</td>
       <td>${l.is_hidden_related ? '<span class="badge badge-red">Hidden</span>' : '<span class="badge badge-gray">Normal</span>'}</td>
     </tr>`).join('');
   el('view').innerHTML = `

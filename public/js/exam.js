@@ -322,7 +322,7 @@ async function showResult() {
     r = data.result;
   } catch (err) {
     show('screen-result');
-    el('res-score').textContent = '—';
+    el('res-score').textContent = '-';
     el('res-meta').textContent = err.message;
     return;
   }
@@ -365,6 +365,6 @@ function closeModal() { el('modal-root').innerHTML = ''; }
       show('screen-exam');
     }
   } catch {
-    // No active session — stay on the email screen.
+    // No active session, stay on the email screen.
   }
 })();

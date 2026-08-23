@@ -49,8 +49,8 @@ enforced "hidden coded answer" feature for authorized examiners.
 - Participant management: add / edit / remove guests, search.
 - Results dashboard with per-participant detailed answer breakdown.
 - Exam settings (title, time limit, passing score, active flag).
-- Audit history of question/answer/guest changes.
-- **Contains zero indication that the hidden system exists.**
+- **Contains zero indication that the hidden system exists.** (Change history is
+  available only in the hidden admin console.)
 
 **Hidden Admin** (reached only via the hidden PIN → `/hidden`)
 - Everything the normal admin can do, **plus**:
@@ -104,7 +104,7 @@ npm install
 cp .env.example .env
 # edit .env — at minimum set DATABASE_URL, ADMIN_PIN, HIDDEN_ADMIN_PIN, SESSION_SECRET
 
-# 3. Create schema + import the 40 questions (and sample data)
+# 3. Create schema + import the 40 questions and the approved guest roster
 npm run setup          # = npm run migrate && npm run seed
 
 # 4. Run
@@ -116,9 +116,9 @@ Then open:
 - Participant: <http://localhost:3000/>
 - Admin: <http://localhost:3000/admin>
 
-The seed inserts two **sample** guests (`john@example.com`, `jane@example.com`)
-and puts `john@example.com` on the hidden-answer whitelist so you can test both
-paths immediately. Replace these with your real guest list from the admin panel.
+The seed imports the approved guest roster from `src/data/guests.json` (upsert by
+email, so re-running never duplicates). No hidden-answer emails are seeded by
+default — configure those in the hidden admin console.
 
 ---
 
@@ -190,9 +190,9 @@ touch, keeping the feature logically separated at the database level.
    npm run migrate && npm run seed && npm start
    ```
    - `migrate` applies the schema.
-   - `seed` is **idempotent** — it imports the 40 questions and ensures hidden
-     codes, and only inserts sample guests/whitelist rows if those tables are
-     empty, so it never clobbers your real data on redeploys.
+   - `seed` is **idempotent** — it imports the 40 questions, ensures hidden
+     codes, and imports the approved guest roster (upsert by email), so it never
+     duplicates or clobbers your data on redeploys.
    - A health check is configured at `/api/health`.
 
 4. **Verify.** Visit the generated domain (`/` for participants, `/admin` for

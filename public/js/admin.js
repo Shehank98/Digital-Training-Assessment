@@ -9,7 +9,6 @@ const TABS = [
   { id: 'participants', label: 'Participant Management' },
   { id: 'results', label: 'Results' },
   { id: 'config', label: 'Exam Settings' },
-  { id: 'audit', label: 'Audit History' },
 ];
 
 let currentTab = 'dashboard';
@@ -87,7 +86,6 @@ function switchTab(id) {
     participants: renderParticipants,
     results: renderResults,
     config: renderConfig,
-    audit: renderAudit,
   })[id]().catch((err) => { view.innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`; });
 }
 
@@ -98,7 +96,7 @@ async function renderDashboard() {
     <tr>
       <td>${esc(r.participant_name)}</td>
       <td>${esc(r.participant_email)}</td>
-      <td>${r.status === 'submitted' ? `${r.score}/${r.total_questions} (${Number(r.percentage)}%)` : '—'}</td>
+      <td>${r.status === 'submitted' ? `${r.score}/${r.total_questions} (${Number(r.percentage)}%)` : '-'}</td>
       <td>${statusBadge(r.status)}</td>
       <td>${fmtDateTime(r.submitted_at || r.created_at)}</td>
     </tr>`).join('');
@@ -236,7 +234,7 @@ async function loadGuests() {
     <tr>
       <td>${esc(g.name)}</td>
       <td>${esc(g.email)}</td>
-      <td>${esc(g.identifier || '—')}</td>
+      <td>${esc(g.identifier || '-')}</td>
       <td>${g.is_active ? '<span class="badge badge-green">Active</span>' : '<span class="badge badge-gray">Inactive</span>'}</td>
       <td>${g.can_take_assessment ? '<span class="badge badge-blue">Allowed</span>' : '<span class="badge badge-red">Blocked</span>'}</td>
       <td>
@@ -298,8 +296,8 @@ async function renderResults() {
     <tr>
       <td>${esc(r.participant_name)}</td>
       <td>${esc(r.participant_email)}</td>
-      <td>${r.status === 'submitted' ? `${r.score}/${r.total_questions}` : '—'}</td>
-      <td>${r.status === 'submitted' ? Number(r.percentage) + '%' : '—'}</td>
+      <td>${r.status === 'submitted' ? `${r.score}/${r.total_questions}` : '-'}</td>
+      <td>${r.status === 'submitted' ? Number(r.percentage) + '%' : '-'}</td>
       <td>${statusBadge(r.status)}</td>
       <td>${fmtDateTime(r.start_time)}</td>
       <td>${fmtDateTime(r.submitted_at)}</td>
@@ -326,15 +324,14 @@ async function showResultDetail(id) {
     return `<div class="detail-answer">
       <strong>Question ${ans.question_number}</strong> ${status}
       <div class="muted" style="font-size:0.85rem; margin-top:0.2rem;">
-        Participant answer: ${ans.selected_option_label ? esc(ans.selected_option_label) : '—'}
-        &nbsp;|&nbsp; Correct answer: ${ans.correct_option_label ? esc(ans.correct_option_label) : '—'}
+        Participant answer: ${ans.selected_option_label ? esc(ans.selected_option_label) : '-'}
+        &nbsp;|&nbsp; Correct answer: ${ans.correct_option_label ? esc(ans.correct_option_label) : '-'}
       </div></div>`;
   }).join('');
   showModal(`
     <h2>${esc(a.participant_name)}</h2>
     <p class="muted">${esc(a.participant_email)}</p>
-    <p>Score: <strong>${a.score}/${a.total_questions}</strong> (${Number(a.percentage)}%) —
-       ${a.passed ? '<span class="badge badge-green">Passed</span>' : '<span class="badge badge-red">Did not pass</span>'}</p>
+    <p>Score: <strong>${a.score}/${a.total_questions}</strong> (${Number(a.percentage)}%)&nbsp;&nbsp;${a.passed ? '<span class="badge badge-green">Passed</span>' : '<span class="badge badge-red">Did not pass</span>'}</p>
     <div style="max-height:50vh; overflow-y:auto; margin-top:0.5rem;">${rows}</div>
     <div class="modal-actions"><button class="btn" id="m-cancel">Close</button></div>`);
   el('m-cancel').addEventListener('click', closeModal);
@@ -366,25 +363,6 @@ async function renderConfig() {
     try { await apiPut('/api/admin/config', body); alertInto('cfg-alert', 'Settings saved.', 'success'); }
     catch (err) { alertInto('cfg-alert', err.message); }
   });
-}
-
-// ── Audit ────────────────────────────────────────────────────
-async function renderAudit() {
-  const logs = await apiGet('/api/admin/audit');
-  const rows = logs.map((l) => `
-    <tr>
-      <td>${fmtDateTime(l.created_at)}</td>
-      <td>${esc(l.entity_label || l.entity_type)}</td>
-      <td>${esc(l.action)}</td>
-      <td class="wrap">${esc(l.description || '')}</td>
-      <td>${l.old_value != null ? `${esc(l.old_value)} → ${esc(l.new_value)}` : '—'}</td>
-    </tr>`).join('');
-  el('view').innerHTML = `
-    <div class="section-head"><h2>Audit History</h2><div class="muted">${logs.length} entries</div></div>
-    <div class="table-wrap"><table>
-      <thead><tr><th>When</th><th>Item</th><th>Action</th><th>Details</th><th>Change</th></tr></thead>
-      <tbody>${rows || '<tr><td colspan="5" class="muted">No changes recorded.</td></tr>'}</tbody>
-    </table></div>`;
 }
 
 // ── Utilities ────────────────────────────────────────────────

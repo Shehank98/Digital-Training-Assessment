@@ -9,8 +9,10 @@
  *     match the source file, preserving the configured correct answer.
  *   - A default hidden coded answer is generated for every question that lacks
  *     one (encoding the correct option letter).
- *   - Sample guests / hidden-access rows are inserted ONLY when those tables are
- *     empty, so a real guest list is never clobbered.
+ *   - The approved guest roster is imported from src/data/guests.json (upsert by
+ *     email, so re-running never creates duplicates). guests.json is the source
+ *     of truth for the initial roster; runtime changes are made in the admin
+ *     panel. To permanently drop someone, remove them from guests.json too.
  *
  * Replace src/data/questions.json (or edit via the admin panel) to change the
  * question bank.
@@ -24,15 +26,9 @@ const { generateHiddenCode } = require('../src/services/hidden');
 const DATA = JSON.parse(
   fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'questions.json'), 'utf8')
 );
-
-// Optional sample data — for first-run testing only. Remove or replace freely.
-const SAMPLE_GUESTS = [
-  { name: 'John Silva', email: 'john@example.com', identifier: 'G-001', is_active: true, can_take_assessment: true },
-  { name: 'Jane Perera', email: 'jane@example.com', identifier: 'G-002', is_active: true, can_take_assessment: true },
-];
-const SAMPLE_HIDDEN_ACCESS = [
-  { name: 'John Silva', email: 'john@example.com', is_enabled: true, is_active: true },
-];
+const GUESTS = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'guests.json'), 'utf8')
+);
 
 async function seedExamConfig(client) {
   const { rows } = await client.query(`SELECT id FROM exam_config LIMIT 1`);
@@ -87,34 +83,18 @@ async function seedQuestions(client) {
   console.log(`• ${DATA.questions.length} questions upserted (options + hidden codes ensured).`);
 }
 
-async function seedSamples(client) {
-  const { rows: g } = await client.query(`SELECT COUNT(*)::int AS c FROM guests`);
-  if (g[0].c === 0) {
-    for (const guest of SAMPLE_GUESTS) {
-      await client.query(
-        `INSERT INTO guests (name, email, identifier, is_active, can_take_assessment)
-         VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING`,
-        [guest.name, guest.email, guest.identifier, guest.is_active, guest.can_take_assessment]
-      );
-    }
-    console.log(`• Inserted ${SAMPLE_GUESTS.length} sample guests (table was empty).`);
-  } else {
-    console.log('• guests table not empty — skipping sample guests.');
+async function seedGuests(client) {
+  let inserted = 0;
+  for (const guest of GUESTS) {
+    const res = await client.query(
+      `INSERT INTO guests (name, email, is_active, can_take_assessment)
+       VALUES ($1, $2, TRUE, TRUE)
+       ON CONFLICT (email) DO NOTHING`,
+      [guest.name, guest.email.toLowerCase()]
+    );
+    inserted += res.rowCount;
   }
-
-  const { rows: h } = await client.query(`SELECT COUNT(*)::int AS c FROM hidden_answer_access`);
-  if (h[0].c === 0) {
-    for (const acc of SAMPLE_HIDDEN_ACCESS) {
-      await client.query(
-        `INSERT INTO hidden_answer_access (name, email, is_enabled, is_active)
-         VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING`,
-        [acc.name, acc.email, acc.is_enabled, acc.is_active]
-      );
-    }
-    console.log(`• Inserted ${SAMPLE_HIDDEN_ACCESS.length} sample hidden-access rows (table was empty).`);
-  } else {
-    console.log('• hidden_answer_access not empty — skipping samples.');
-  }
+  console.log(`• Guest roster imported: ${inserted} new, ${GUESTS.length - inserted} already present (${GUESTS.length} total).`);
 }
 
 async function main() {
@@ -122,7 +102,7 @@ async function main() {
   await db.withTransaction(async (client) => {
     await seedExamConfig(client);
     await seedQuestions(client);
-    await seedSamples(client);
+    await seedGuests(client);
   });
   console.log('Seed complete.');
   await db.pool.end();
