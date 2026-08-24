@@ -49,38 +49,52 @@ async function seedExamConfig(client) {
 }
 
 async function seedQuestions(client) {
+  let created = 0;
   for (const q of DATA.questions) {
-    // Upsert the question by number.
-    const { rows: qRows } = await client.query(
-      `INSERT INTO questions (question_number, question_text)
-       VALUES ($1,$2)
-       ON CONFLICT (question_number)
-       DO UPDATE SET question_text = EXCLUDED.question_text
-       RETURNING id`,
-      [q.number, q.text]
+    // NON-DESTRUCTIVE: a question is inserted only if it does not already exist.
+    // Existing questions, their options, and their correct answers are left
+    // exactly as they are, so admin edits made in the panel survive every
+    // redeploy. (questions.json is the one-time initial import, not a source
+    // that overwrites live data on each deploy.)
+    const { rows: existing } = await client.query(
+      `SELECT id FROM questions WHERE question_number = $1`, [q.number]
     );
-    const questionId = qRows[0].id;
 
-    // Replace options to match the source (idempotent rebuild).
-    await client.query(`DELETE FROM question_options WHERE question_id = $1`, [questionId]);
-    for (let i = 0; i < q.options.length; i += 1) {
-      const o = q.options[i];
-      await client.query(
-        `INSERT INTO question_options (question_id, option_label, option_text, is_correct, sort_order)
-         VALUES ($1,$2,$3,$4,$5)`,
-        [questionId, o.label, o.text, o.label === q.correct, i]
+    let questionId;
+    if (existing.length === 0) {
+      const ins = await client.query(
+        `INSERT INTO questions (question_number, question_text) VALUES ($1,$2) RETURNING id`,
+        [q.number, q.text]
       );
+      questionId = ins.rows[0].id;
+      for (let i = 0; i < q.options.length; i += 1) {
+        const o = q.options[i];
+        await client.query(
+          `INSERT INTO question_options (question_id, option_label, option_text, is_correct, sort_order)
+           VALUES ($1,$2,$3,$4,$5)`,
+          [questionId, o.label, o.text, o.label === q.correct, i]
+        );
+      }
+      created += 1;
+    } else {
+      questionId = existing[0].id;
     }
 
-    // Ensure a hidden coded answer exists AND that its first character always
-    // encodes the current correct option. If a code already exists we keep its
-    // padding and only correct the first character, so every seed run self-heals
-    // any drift between the correct answer and its hidden code.
+    // Ensure a hidden code exists and its first character matches the CURRENT
+    // correct answer in the database (which an admin may have changed). We read
+    // the correct option from the DB, not from questions.json, and keep any
+    // existing padding.
+    const { rows: correctRows } = await client.query(
+      `SELECT option_label FROM question_options
+        WHERE question_id = $1 AND is_correct = TRUE LIMIT 1`,
+      [questionId]
+    );
+    const correctLabel = correctRows[0]?.option_label || q.correct;
     const { rows: hRows } = await client.query(
       `SELECT hidden_code FROM hidden_answer_config WHERE question_id = $1`, [questionId]
     );
     const existingCode = hRows[0]?.hidden_code ?? null;
-    const desiredCode = codeForCorrectLabel(existingCode, q.correct);
+    const desiredCode = codeForCorrectLabel(existingCode, correctLabel);
     if (existingCode !== desiredCode) {
       await client.query(
         `INSERT INTO hidden_answer_config (question_id, hidden_code) VALUES ($1,$2)
@@ -90,8 +104,9 @@ async function seedQuestions(client) {
       if (existingCode) fixedCodes += 1;
     }
   }
-  const note = fixedCodes ? ` (${fixedCodes} drifted code(s) re-synced)` : '';
-  console.log(`• ${DATA.questions.length} questions upserted (options + hidden codes synced${note}).`);
+  const preserved = DATA.questions.length - created;
+  const note = fixedCodes ? ` ${fixedCodes} hidden code(s) re-synced.` : '';
+  console.log(`• Questions: ${created} newly seeded, ${preserved} already present and left untouched.${note}`);
 }
 
 async function seedGuests(client) {
