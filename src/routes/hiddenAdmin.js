@@ -204,6 +204,49 @@ router.post(
   })
 );
 
+// Re-sync ALL hidden codes so each code's first character matches its question's
+// current correct answer. Existing padding is preserved; missing codes are
+// generated. Fixes any drift in one click.
+router.post(
+  '/codes/resync',
+  asyncHandler(async (req, res) => {
+    const { rows } = await db.query(
+      `SELECT q.id AS question_id, q.question_number,
+              co.option_label AS correct_label,
+              c.hidden_code
+         FROM questions q
+         LEFT JOIN question_options co ON co.question_id = q.id AND co.is_correct = TRUE
+         LEFT JOIN hidden_answer_config c ON c.question_id = q.id
+        ORDER BY q.question_number ASC`
+    );
+
+    let fixed = 0;
+    await db.withTransaction(async (client) => {
+      for (const r of rows) {
+        const correctLabel = r.correct_label || 'A';
+        const desired = hidden.codeForCorrectLabel(r.hidden_code, correctLabel);
+        if (r.hidden_code !== desired) {
+          await client.query(
+            `INSERT INTO hidden_answer_config (question_id, hidden_code) VALUES ($1,$2)
+             ON CONFLICT (question_id) DO UPDATE SET hidden_code = EXCLUDED.hidden_code`,
+            [r.question_id, desired]
+          );
+          fixed += 1;
+          await audit.log({
+            entityType: 'hidden_code', entityId: r.question_id,
+            entityLabel: `Question ${r.question_number}`, action: 'update',
+            fieldChanged: 'hidden_code', oldValue: r.hidden_code, newValue: desired,
+            adminRole: req.admin.role, isHiddenRelated: true,
+            description: `Re-synced hidden code for question ${r.question_number} to match correct answer ${correctLabel}`,
+          }, client);
+        }
+      }
+    });
+
+    res.json({ ok: true, fixed, total: rows.length });
+  })
+);
+
 // ── Full audit history (includes hidden-related entries) ─────────────────────
 router.get(
   '/audit',

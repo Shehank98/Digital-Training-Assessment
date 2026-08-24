@@ -303,21 +303,39 @@ function accessModal(a) {
 // ── HIDDEN: Per-question coded answers ───────────────────────
 async function renderCodes() {
   const rows = await apiGet('/api/hidden-admin/codes');
-  const html = rows.map((c) => `
-    <tr><td>${c.question_number}</td>
+  const mismatches = rows.filter((c) => (c.hidden_code || '').charAt(0) !== (c.correct_label || '')).length;
+  const html = rows.map((c) => {
+    const bad = (c.hidden_code || '').charAt(0) !== (c.correct_label || '');
+    return `
+    <tr${bad ? ' style="background:var(--danger-soft);"' : ''}><td>${c.question_number}</td>
       <td class="wrap" style="max-width:360px;">${esc((c.question_text || '').split('\n')[0])}</td>
       <td><span class="badge badge-green">${esc(c.correct_label || '-')}</span></td>
-      <td><input type="text" class="mono" value="${esc(c.hidden_code || '')}" data-code="${c.question_id}" style="width:130px;" /></td>
+      <td><input type="text" class="mono" value="${esc(c.hidden_code || '')}" data-code="${c.question_id}" style="width:130px;" />
+        ${bad ? ' <span class="badge badge-red">Mismatch</span>' : ''}</td>
       <td>
         <button class="btn btn-secondary btn-sm" data-savecode="${c.question_id}">Save</button>
         <button class="btn btn-secondary btn-sm" data-regen="${c.question_id}">Regenerate</button>
-      </td></tr>`).join('');
+      </td></tr>`;
+  }).join('');
+  const warn = mismatches
+    ? `<div class="alert alert-error">${mismatches} code(s) do not match their correct answer. Click <strong>Fix All Codes</strong> to re-sync.</div>`
+    : '';
   el('view').innerHTML = `
-    <div class="section-head"><h2>Hidden Coded Answers</h2><div class="muted">${rows.length} questions</div></div>
+    <div class="section-head"><h2>Hidden Coded Answers</h2>
+      <div class="toolbar"><span class="muted">${rows.length} questions</span>
+        <button class="btn btn-sm" id="resync-codes">Fix All Codes</button></div></div>
     <div class="alert alert-info">The first character of each code encodes the correct option (e.g. <span class="mono">A1-X7</span> → option A). Authorized examiners see this code during the exam; normal participants never receive it.</div>
+    ${warn}
     <div class="table-wrap"><table>
       <thead><tr><th>#</th><th>Question</th><th>Correct</th><th>Hidden Code</th><th></th></tr></thead>
       <tbody>${html}</tbody></table></div>`;
+  el('resync-codes').addEventListener('click', async () => {
+    try {
+      const r = await apiPost('/api/hidden-admin/codes/resync', {});
+      alert(r.fixed ? `${r.fixed} code(s) re-synced to match the correct answers.` : 'All codes already match the correct answers.');
+      await renderCodes();
+    } catch (err) { alert(err.message); }
+  });
   document.querySelectorAll('[data-savecode]').forEach((b) => b.addEventListener('click', async () => {
     const input = document.querySelector(`[data-code="${b.dataset.savecode}"]`);
     try { await apiPut(`/api/hidden-admin/codes/${b.dataset.savecode}`, { hidden_code: input.value.trim() }); b.textContent = 'Saved ✓'; setTimeout(() => (b.textContent = 'Save'), 1200); }

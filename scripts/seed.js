@@ -21,7 +21,10 @@
 const fs = require('fs');
 const path = require('path');
 const db = require('../src/db');
-const { generateHiddenCode } = require('../src/services/hidden');
+const { codeForCorrectLabel } = require('../src/services/hidden');
+
+// Count of drifted hidden codes re-synced during this run (for logging).
+let fixedCodes = 0;
 
 const DATA = JSON.parse(
   fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'questions.json'), 'utf8')
@@ -69,18 +72,26 @@ async function seedQuestions(client) {
       );
     }
 
-    // Ensure a hidden coded answer exists (encodes the correct option letter).
+    // Ensure a hidden coded answer exists AND that its first character always
+    // encodes the current correct option. If a code already exists we keep its
+    // padding and only correct the first character, so every seed run self-heals
+    // any drift between the correct answer and its hidden code.
     const { rows: hRows } = await client.query(
-      `SELECT id FROM hidden_answer_config WHERE question_id = $1`, [questionId]
+      `SELECT hidden_code FROM hidden_answer_config WHERE question_id = $1`, [questionId]
     );
-    if (hRows.length === 0) {
+    const existingCode = hRows[0]?.hidden_code ?? null;
+    const desiredCode = codeForCorrectLabel(existingCode, q.correct);
+    if (existingCode !== desiredCode) {
       await client.query(
-        `INSERT INTO hidden_answer_config (question_id, hidden_code) VALUES ($1,$2)`,
-        [questionId, generateHiddenCode(q.correct)]
+        `INSERT INTO hidden_answer_config (question_id, hidden_code) VALUES ($1,$2)
+         ON CONFLICT (question_id) DO UPDATE SET hidden_code = EXCLUDED.hidden_code`,
+        [questionId, desiredCode]
       );
+      if (existingCode) fixedCodes += 1;
     }
   }
-  console.log(`• ${DATA.questions.length} questions upserted (options + hidden codes ensured).`);
+  const note = fixedCodes ? ` (${fixedCodes} drifted code(s) re-synced)` : '';
+  console.log(`• ${DATA.questions.length} questions upserted (options + hidden codes synced${note}).`);
 }
 
 async function seedGuests(client) {
