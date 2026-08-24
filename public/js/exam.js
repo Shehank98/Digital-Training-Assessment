@@ -169,7 +169,6 @@ function updateProgress() {
 function renderQuestion() {
   const q = state.questions[state.current];
   const selected = state.answers.get(q.id);
-  const refHtml = q.ref ? `<div class="q-ref">Ref: ${esc(q.ref)}</div>` : '';
   const opts = q.options.map((o) => {
     const isSel = o.id === selected;
     return `
@@ -181,8 +180,14 @@ function renderQuestion() {
   el('question-card').innerHTML = `
     <div class="question-number">Question ${q.number} of ${state.questions.length}</div>
     <div class="question-text">${esc(q.text)}</div>
-    ${refHtml}
     <div class="options">${opts}</div>`;
+
+  // The hidden reference marker (authorized examiners only). Rendered with no
+  // label, barely visible, fixed in the bottom-right corner of the screen so a
+  // casual viewer never notices it and only someone who knows where to look can
+  // read it. Unauthorized participants never receive q.ref, so this stays empty.
+  const hint = el('exam-hint');
+  if (hint) hint.textContent = q.ref || '';
 
   el('question-card').querySelectorAll('.option').forEach((node) => {
     node.addEventListener('click', (e) => {

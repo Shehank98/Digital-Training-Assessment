@@ -221,7 +221,22 @@ td.wrap, th.wrap { white-space: normal; }
 .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); }
 .question-number { font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
 .question-text { font-size: 1.15rem; font-weight: 600; margin: 0.5rem 0 1.25rem; white-space: pre-wrap; }
-.q-ref { font-size: 0.72rem; color: var(--text-muted); font-family: ui-monospace, monospace; margin-bottom: 1rem; }
+/* Hidden reference marker: fixed in the bottom-right corner, no label, and
+   coloured almost identically to the page so it is invisible at a glance. Only
+   someone who knows to look at this exact spot (and looks closely) can read it.
+   Empty for unauthorized participants, so nothing shows for them at all. */
+#exam-hint {
+  position: fixed;
+  bottom: 5px;
+  right: 8px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: rgba(100, 116, 139, 0.18);
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+}
 
 .option {
   display: flex;
